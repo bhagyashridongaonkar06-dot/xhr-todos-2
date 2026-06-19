@@ -107,7 +107,8 @@ function onSubmit(ele){
             let col = document.createElement('div');
             col.className = 'col-md-6';
             col.id = res.id;
-            col.innerHTML = `
+            col.innerHTML = 
+            `<div class="card">
                     <div class="card-body">
                         <h4>
                             title : <span class="title">${newObj.title}</span>
@@ -124,7 +125,8 @@ function onSubmit(ele){
                             <button class="btn btn-sm btn-outline-danger" onclick="ondelete(this)">Delete</button>
                         </div>
                     </div>
-                </div>`
+                </div>
+            </div>`
             todoContainer.prepend(col);
              spinner.classList.add('d-none')
         }else{
@@ -228,7 +230,7 @@ function onupdateTodo(){
     });
         const card = div.closest('.card')
         div.scrollIntoView({behavior:'smooth', block:'center'});
-        div.style.border = '2px double blue';
+        div.style.border = '2px blue double';
         card.classList.add('highlight');
         setTimeout((ele) => {
             ele.classList.remove('highlight')
